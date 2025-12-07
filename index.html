@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đinh Bộ Lĩnh - Vạn Thắng Vương</title>
+    
+    <!-- Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Configuration -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'imperial-red': '#720e1e',
+              'imperial-gold': '#d4af37',
+              'parchment': '#fdfbf7',
+              'stone-dark': '#292524',
+            },
+            fontFamily: {
+              'display': ['Cinzel', 'serif'],
+              'body': ['Merriweather', 'serif'],
+            },
+            keyframes: {
+                fadeIn: {
+                    '0%': { opacity: '0' },
+                    '100%': { opacity: '1' },
+                },
+                fadeInDown: {
+                    '0%': { opacity: '0', transform: 'translateY(-20px)' },
+                    '100%': { opacity: '1', transform: 'translateY(0)' },
+                }
+            },
+            animation: {
+                'fade-in': 'fadeIn 0.5s ease-out',
+                'fade-in-down': 'fadeInDown 0.8s ease-out',
+            }
+          }
+        }
+      }
+    </script>
+    
+    <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "react": "https://aistudiocdn.com/react@^19.2.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/"
+  }
+}
+</script>
+
+    <style>
+      body {
+        background-color: #fdfbf7;
+        color: #292524;
+      }
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #d4af37;
+        border-radius: 5px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #b5952f;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none; 
+        scrollbar-width: none; 
+      }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans">
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-imperial-gold/30 shadow-sm transition-all">
+        <div class="container mx-auto px-4">
+          <div class="flex items-center justify-between py-2">
+            <!-- Logo -->
+            <div class="flex items-center gap-2 cursor-pointer mr-2 md:mr-6" onclick="navigateTo('home')">
+              <div class="w-6 h-6 md:w-8 md:h-8 bg-imperial-red rounded-full flex items-center justify-center text-imperial-gold border-2 border-imperial-gold shrink-0">
+                <i class="fas fa-dragon text-xs md:text-sm"></i>
+              </div>
+              <div>
+                <h1 class="font-display text-sm md:text-lg font-bold text-stone-900 uppercase tracking-wide leading-none">Đinh Bộ Lĩnh</h1>
+              </div>
+            </div>
+
+            <!-- Nav Links -->
+            <nav class="flex flex-1 justify-end sm:justify-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar" id="nav-container">
+              <!-- Rendered via JS -->
+            </nav>
+            
+            <div class="w-6 hidden md:block"></div>
+          </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="app-content" class="flex-1 w-full pt-4">
+        <!-- Content will be injected here -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-6 border-t-4 border-imperial-red mt-auto">
+        <div class="container mx-auto px-4 grid md:grid-cols-3 gap-6 text-center md:text-left">
+          <div>
+             <h4 class="font-display text-white text-base font-bold mb-2 uppercase">Đinh Tiên Hoàng</h4>
+             <p class="font-body text-xs leading-relaxed mb-4">
+               Trang thông tin chuyên đề về lịch sử triều đại nhà Đinh và các danh nhân đất Việt.
+             </p>
+          </div>
+          <div>
+            <h4 class="font-display text-white text-sm font-bold mb-2 uppercase">Liên Kết</h4>
+            <ul class="space-y-1 text-xs font-body">
+              <li><a href="#" class="hover:text-imperial-gold transition-colors">Bảo tàng Lịch sử Quốc gia</a></li>
+              <li><a href="#" class="hover:text-imperial-gold transition-colors">Khu di tích Cố đô Hoa Lư</a></li>
+            </ul>
+          </div>
+          <div>
+             <h4 class="font-display text-white text-sm font-bold mb-2 uppercase">Liên Hệ</h4>
+             <p class="text-xs mb-1"><i class="fas fa-map-marker-alt mr-2"></i> Hoa Lư, Ninh Bình</p>
+             <p class="text-xs"><i class="fas fa-envelope mr-2"></i> contact@lichsuviet.vn</p>
+          </div>
+        </div>
+        <div class="text-center mt-4 pt-4 border-t border-stone-800 text-[10px]">
+          &copy; 2024 Historical Project.
+        </div>
+    </footer>
+
+    <!-- AI Chat Components -->
+    <div id="ai-chat-root"></div>
+
+    <!-- Application Logic -->
+    <script type="module">
+        import { GoogleGenAI } from "@google/genai";
+
+        // --- Configuration ---
+        // Xử lý an toàn cho biến môi trường process.env để tránh lỗi trắng màn hình
+        const getApiKey = () => {
+          if (typeof process !== 'undefined' && process.env && process.env.API_KEY) {
+            return process.env.API_KEY;
+          }
+          return "YOUR_API_KEY_HERE";
+        };
+        const API_KEY = getApiKey();
+
+        // --- Data ---
+        const FIGURES = [
+            {
+                id: 'hung-vuong',
+                name: 'Hùng Vương',
+                title: 'Quốc Tổ',
+                period: 'Thời kỳ dựng nước',
+                description: 'Các vua Hùng là những người lãnh đạo nhà nước Văn Lang - nhà nước đầu tiên của Việt Nam. Truyền thuyết kể rằng Kinh Dương Vương sinh ra Lạc Long Quân, Lạc Long Quân sinh ra Hùng Vương. Các vua Hùng có công dựng nước, dạy dân trồng lúa nước.',
+                image: 'https://cdn.tgdd.vn/Files/2022/11/10/1485926/gio-to-hung-vuong-nguon-goc-y-nghia-ngay-mung-10-thang-3-202302211620428770.jpg'
+            },
+            {
+                id: 'hai-ba-trung',
+                name: 'Hai Bà Trưng',
+                title: 'Trưng Nữ Vương',
+                period: 'Khởi nghĩa (40-43)',
+                description: 'Trưng Trắc và Trưng Nhị là hai nữ anh hùng dân tộc đầu tiên phất cờ khởi nghĩa chống lại ách đô hộ của nhà Đông Hán, giành lại độc lập cho dân tộc trong 3 năm.',
+                image: 'https://static.cand.com.vn/Files/Image/thanhbinh/2020/01/20/5db3deb4-d212-4fbf-8a16-08eb4f074478.jpg'
+            },
+            {
+                id: 'ly-bi',
+                name: 'Lý Bí',
+                title: 'Lý Nam Đế',
+                period: 'Nhà Tiền Lý (544-548)',
+                description: 'Lý Bí (Lý Nam Đế) là người lãnh đạo cuộc khởi nghĩa đánh đuổi quân Lương, lập ra nước Vạn Xuân, tự xưng là Hoàng đế đầu tiên của nước ta, khẳng định ý chí độc lập tự cường.',
+                image: 'https://nhn.1cdn.vn/thumbs/1200x630/2023/10/18/ly-bi.jpg'
+            },
+            {
+                id: 'ngo-quyen',
+                name: 'Ngô Quyền',
+                title: 'Tiền Ngô Vương',
+                period: 'Nhà Ngô (939-944)',
+                description: 'Ngô Quyền là vị vua mở đầu cho thời kỳ độc lập tự chủ lâu dài của lịch sử Việt Nam. Chiến thắng vang dội trên sông Bạch Đằng năm 938 của ông trước quân Nam Hán đã chấm dứt hơn 1000 năm Bắc thuộc.',
+                image: 'https://hoangthanhthanglong.vn/wp-content/uploads/2023/05/Vua-Ngo-Quyen-3.jpg'
+            },
+            {
+                id: 'dinh-tien-hoang',
+                name: 'Đinh Tiên Hoàng',
+                title: 'Đại Thắng Minh Hoàng Đế',
+                period: 'Nhà Đinh (968–979)',
+                description: 'Đinh Tiên Hoàng (Đinh Bộ Lĩnh) là người có công dẹp loạn 12 sứ quân, thống nhất giang sơn, lập ra nhà nước Đại Cồ Việt - nhà nước phong kiến tập quyền đầu tiên của Việt Nam.',
+                image: 'https://holylandvietnamstudies.com/wp-content/uploads/2021/06/dinhtienhoang-sep-amb-holylandvietnamstudies.com_.jpg'
+            },
+            {
+                id: 'ly-thuong-kiet',
+                name: 'Lý Thường Kiệt',
+                title: 'Thái Úy',
+                period: 'Nhà Lý',
+                description: 'Lý Thường Kiệt là danh tướng kiệt xuất thời nhà Lý. Ông nổi tiếng với chiến công đánh Tống, bình Chiêm và bài thơ "Nam Quốc Sơn Hà" - bản tuyên ngôn độc lập đầu tiên của nước ta.',
+                image: 'https://resource.kinhtedothi.vn/2021/12/25/lythuongkiet1.jpg'
+            },
+            {
+                id: 'tran-hung-dao',
+                name: 'Trần Hưng Đạo',
+                title: 'Hưng Đạo Đại Vương',
+                period: 'Nhà Trần',
+                description: 'Trần Quốc Tuấn là nhà quân sự thiên tài, ba lần lãnh đạo quân dân Đại Việt đánh tan quân Nguyên Mông. Ông là tác giả của "Hịch tướng sĩ" và "Binh thư yếu lược".',
+                image: 'https://genk.mediacdn.vn/thumb_w/640/DlBlzccccccccccccE5CT3hqq3xN9o/Image/2012/05/A_5c35a.jpg'
+            },
+            {
+                id: 'le-loi',
+                name: 'Lê Lợi',
+                title: 'Lê Thái Tổ',
+                period: 'Nhà Hậu Lê (1428-1433)',
+                description: 'Lê Lợi là lãnh tụ cuộc khởi nghĩa Lam Sơn, đánh đuổi quân Minh xâm lược, giành lại độc lập cho đất nước và lập ra triều đại Hậu Lê thịnh trị.',
+                image: 'https://sohanews.sohacdn.com/thumb_w/660/2019/8/2/163-1564732705314409157380-crop-15647327135651073208881.jpg?w=900'
+            },
+            {
+                id: 'nguyen-trai',
+                name: 'Nguyễn Trãi',
+                title: 'Ức Trai',
+                period: 'Nhà Hậu Lê',
+                description: 'Nguyễn Trãi là danh nhân văn hóa thế giới, nhà chính trị, quân sự, ngoại giao kiệt xuất. Ông là cánh tay phải của Lê Lợi và là tác giả của "Bình Ngô đại cáo".',
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSl2zCIl91WO2DStFSL6WEmw5bLLx_KcXo1uw&s'
+            },
+            {
+                id: 'quang-trung',
+                name: 'Quang Trung',
+                title: 'Nguyễn Huệ',
+                period: 'Nhà Tây Sơn (1788-1792)',
+                description: 'Quang Trung - Nguyễn Huệ là thiên tài quân sự, người anh hùng áo vải cờ đào đã đánh tan quân Xiêm và quân Thanh, thống nhất đất nước sau nhiều thế kỷ chia cắt Đàng Trong - Đàng Ngoài.',
+                image: 'https://848603edf5.vws.vegacdn.vn/UploadImages%2Fhaiphong%2Fthnguyenhue%2F2021_10%2Ftieu_su_vua_nguyen_hue%2Fquang-trung-1_1110202116.jpg?w=1130'
+            },
+            {
+                id: 'nguyen-du',
+                name: 'Nguyễn Du',
+                title: 'Đại Thi Hào',
+                period: 'Nhà Nguyễn',
+                description: 'Nguyễn Du là đại thi hào dân tộc, danh nhân văn hóa thế giới. Tác phẩm "Truyện Kiều" của ông là kiệt tác văn học bất hủ của Việt Nam.',
+                image: 'https://nld.mediacdn.vn/thumb_w/698/291774122806476800/2023/1/2/8-nguyen-du-16726678671241316471242.jpg'
+            },
+            {
+                id: 'chu-van-an',
+                name: 'Chu Văn An',
+                title: 'Vạn Thế Sư Biểu',
+                period: 'Nhà Trần',
+                description: 'Chu Văn An là người thầy giáo mẫu mực, đức độ, được tôn vinh là "Vạn thế sư biểu" (Người thầy của muôn đời). Ông nổi tiếng với tính cương trực, từng dâng "Thất trảm sớ" xin chém 7 tên gian thần.',
+                image: 'https://i.ex-cdn.com/danviet.vn/files/content/2025/05/01/chu-van-an-01-2300.jpeg'
+            },
+            {
+                id: 'ho-xuan-huong',
+                name: 'Hồ Xuân Hương',
+                title: 'Bà Chúa Thơ Nôm',
+                period: 'Cuối thế kỷ 18 - đầu 19',
+                description: 'Hồ Xuân Hương là nữ sĩ tài hoa, độc đáo trong lịch sử văn học Việt Nam. Thơ của bà sắc sảo, táo bạo, đấu tranh cho quyền sống và hạnh phúc của người phụ nữ.',
+                image: 'https://hoinhabaonghean.vn/uploads/news/2022_12/ta-tam-7564.jpg'
+            },
+            {
+                id: 'nguyen-dinh-chieu',
+                name: 'Nguyễn Đình Chiểu',
+                title: 'Nhà thơ yêu nước',
+                period: 'Thế kỷ 19',
+                description: 'Nguyễn Đình Chiểu là nhà thơ lớn của Nam Bộ, tấm gương sáng về lòng yêu nước và đạo đức. Dù bị mù nhưng ông vẫn dạy học, bốc thuốc và làm thơ chống Pháp (Văn tế nghĩa sĩ Cần Giuộc).',
+                image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Ch%C3%A2n_dung_Nguy%E1%BB%85n_%C4%90%C3%ACnh_Chi%E1%BB%83u.jpg/250px-Ch%C3%A2n_dung_Nguy%E1%BB%85n_%C4%90%C3%ACnh_Chi%E1%BB%83u.jpg'
+            },
+            {
+                id: 'le-huu-trac',
+                name: 'Hải Thượng Lãn Ông',
+                title: 'Lê Hữu Trác',
+                period: 'Thế kỷ 18',
+                description: 'Lê Hữu Trác là đại danh y của Việt Nam, tác giả của bộ sách y học đồ sộ "Hải Thượng y tông tâm lĩnh". Ông là tấm gương sáng về y đức.',
+                image: 'https://hatinh.gov.vn/uploads/topics/17302821374336.jpg'
+            },
+            {
+                id: 'ho-chi-minh',
+                name: 'Chủ tịch Hồ Chí Minh',
+                title: 'Vị Cha Già Dân Tộc',
+                period: 'Thời đại Hồ Chí Minh',
+                description: 'Chủ tịch Hồ Chí Minh là lãnh tụ thiên tài, người sáng lập Đảng Cộng sản Việt Nam, khai sinh ra nước Việt Nam Dân chủ Cộng hòa. Người đã cống hiến trọn đời cho sự nghiệp giải phóng dân tộc.',
+                image: 'https://bennharong.vn/upload/filemanage/gi%E1%BB%97%20B%C3%A1c%202025/z6997030347200_148c12656aa394bbe1c51528f290b447.jpg'
+            }
+        ];
+
+        // --- State Management ---
+        let currentSection = 'home';
+        let selectedFigureId = null;
+        let chatMessages = [
+            { role: 'model', text: 'Xin chào! Ta là người kể chuyện lịch sử. Bạn muốn tìm hiểu gì về Đinh Tiên Hoàng Đế hay các bậc tiền nhân?' }
+        ];
+        let isChatOpen = false;
+        let isChatLoading = false;
+        let chatInstance = null;
+
+        // --- DOM Elements ---
+        const mainContent = document.getElementById('app-content');
+        const navContainer = document.getElementById('nav-container');
+        const aiChatRoot = document.getElementById('ai-chat-root');
+
+        // --- Gemini Service ---
+        // Lazy initialize to avoid errors if key is missing or env is wrong
+        let ai = null;
+        function getAI() {
+            if (!ai && API_KEY && API_KEY !== 'YOUR_API_KEY_HERE') {
+                 ai = new GoogleGenAI({ apiKey: API_KEY });
+            }
+            return ai;
+        }
+        
+        function initChat() {
+            const aiClient = getAI();
+            if (!aiClient) return null;
+
+            if (!chatInstance) {
+                chatInstance = aiClient.chats.create({
+                    model: 'gemini-2.5-flash',
+                    config: {
+                        systemInstruction: `
+                            Bạn là một chuyên gia sử học uyên bác, chuyên sâu về lịch sử Việt Nam, đặc biệt là triều đại nhà Đinh và nhân vật Đinh Bộ Lĩnh (Đinh Tiên Hoàng).
+                            Phong cách trả lời của bạn:
+                            1. Trang trọng, tôn kính, sử dụng từ ngữ mang màu sắc lịch sử nhưng dễ hiểu.
+                            2. Chính xác về các sự kiện lịch sử (Loạn 12 sứ quân, Cờ lau tập trận, lên ngôi Hoàng đế, đặt tên nước Đại Cồ Việt).
+                            3. Nếu người dùng hỏi về các nhân vật lịch sử khác của Việt Nam, hãy trả lời chính xác và đầy đủ.
+                            4. Luôn khuyến khích tinh thần yêu nước và tự hào dân tộc.
+                            Tuyệt đối không bịa đặt thông tin nếu không chắc chắn.
+                        `,
+                        temperature: 0.7,
+                    },
+                });
+            }
+            return chatInstance;
+        }
+
+        // --- Navigation Functions ---
+        window.navigateTo = (section, figureId = null) => {
+            currentSection = section;
+            selectedFigureId = figureId;
+            renderApp();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // --- Render Functions ---
+
+        function renderNav() {
+            const getButtonClass = (isActive) => `
+                px-3 py-1.5 font-display font-bold uppercase tracking-widest transition-all duration-300 border-b-2 text-xs md:text-sm
+                ${isActive 
+                    ? 'text-imperial-red border-imperial-red bg-imperial-red/5' 
+                    : 'text-stone-600 border-transparent hover:text-imperial-red hover:border-imperial-red/50'}
+            `;
+
+            const isHome = currentSection === 'home' && !selectedFigureId;
+            const isIntro = currentSection === 'intro' && !selectedFigureId;
+            const isSearch = currentSection === 'search' || !!selectedFigureId;
+
+            navContainer.innerHTML = `
+                <button onclick="navigateTo('home')" class="${getButtonClass(isHome)}">Trang Chủ</button>
+                <button onclick="navigateTo('intro')" class="${getButtonClass(isIntro)}">Giới Thiệu</button>
+                <button onclick="navigateTo('search')" class="${getButtonClass(isSearch)}">Tìm Kiếm</button>
+            `;
+        }
+
+        function renderHome() {
+            return `
+                <div class="relative h-[80vh] flex items-center justify-center overflow-hidden animate-fade-in">
+                    <div class="absolute inset-0 z-0">
+                    <img 
+                        src="https://holylandvietnamstudies.com/wp-content/uploads/2021/06/dinhtienhoang-sep-amb-holylandvietnamstudies.com_.jpg" 
+                        alt="Dinh Tien Hoang Statue" 
+                        class="w-full h-full object-cover grayscale-[30%] sepia-[20%] object-[center_15%]"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-stone-900 via-stone-900/60 to-transparent"></div>
+                    </div>
+
+                    <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
+                    <div class="mb-6 animate-fade-in-down">
+                        <span class="inline-block px-4 py-1 border border-imperial-gold text-imperial-gold font-display text-sm tracking-[0.3em] uppercase mb-4 bg-black/50 backdrop-blur-sm">
+                        968 - 979
+                        </span>
+                    </div>
+                    <h1 class="font-display text-5xl md:text-7xl font-bold mb-6 text-white drop-shadow-lg tracking-wide leading-tight">
+                        Đinh Tiên Hoàng
+                    </h1>
+                    <p class="font-body text-lg md:text-xl text-stone-200 mb-10 leading-relaxed max-w-2xl mx-auto drop-shadow-md">
+                        Vị hoàng đế sáng lập triều đại nhà Đinh, người đã dẹp loạn 12 sứ quân, thống nhất giang sơn và khẳng định nền độc lập tự chủ của nước Đại Cồ Việt.
+                    </p>
+                    <div class="flex gap-4 justify-center">
+                        <button 
+                        onclick="navigateTo('intro')"
+                        class="group relative px-8 py-3 bg-imperial-red text-white font-display font-bold uppercase tracking-wider overflow-hidden rounded-sm hover:bg-red-800 transition-all border border-imperial-gold"
+                        >
+                        <span class="relative z-10 flex items-center gap-2">
+                            Tìm hiểu chi tiết <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </span>
+                        </button>
+                    </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderIntro() {
+            return `
+                <div class="container mx-auto px-4 py-16 animate-fade-in">
+                    <div class="text-center mb-12">
+                        <div class="inline-block mb-2"><i class="fas fa-crown text-imperial-gold text-2xl"></i></div>
+                        <h2 class="font-display text-4xl font-bold text-imperial-red mb-3 uppercase">Cuộc Đời & Sự Nghiệp</h2>
+                        <div class="w-24 h-1 bg-imperial-gold mx-auto mb-4"></div>
+                        <p class="font-body text-stone-600 italic">Từ Cờ Lau Tập Trận đến Ngai Vàng Hoàng Đế</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-12 items-center mb-20">
+                    <div class="order-2 md:order-1 space-y-6 font-body text-stone-700 leading-loose text-justify">
+                        <p>
+                        <strong class="text-imperial-red text-xl font-display block mb-2">Thuở thiếu thời ở Hoa Lư</strong>
+                        Đinh Bộ Lĩnh sinh năm 924 tại thôn Kim Lư, làng Đại Hữu, châu Đại Hoàng (nay thuộc xã Gia Phương, huyện Gia Viễn, tỉnh Ninh Bình). Thuở nhỏ, ông thường cùng lũ trẻ chăn trâu trong vùng chơi trò đánh trận giả. Cậu bé Đinh Bộ Lĩnh thông minh, có tài chỉ huy, được bạn bè tôn làm thủ lĩnh, thường lấy bông lau làm cờ.
+                        </p>
+                        <p>
+                        Giai thoại "Cờ lau tập trận" đã trở thành biểu tượng cho chí khí anh hùng và tài năng thiên bẩm của ông ngay từ khi còn nhỏ.
+                        </p>
+                    </div>
+                    <div class="order-1 md:order-2">
+                        <div class="relative p-4 border-2 border-dashed border-imperial-gold rounded-lg rotate-2 hover:rotate-0 transition-transform duration-500">
+                        <img 
+                            src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg5vg0frJ7TApabnMyKlghdqCDfg1JqjP5t1kxk9a3ewytgnuuXMUIXKNGT4PaioW3XhrrVCtEfivLco53TqyP1mSf5MGKSBZAw8tdnLFBspCxlbcVxbCiGk0vlSXcVMvpVgdjV3teK85Y/s1600/_Dinh+Bo+Linh.jpg" 
+                            alt="Cờ lau tập trận" 
+                            class="w-full rounded shadow-lg sepia"
+                        />
+                        <div class="absolute -bottom-4 -left-4 bg-imperial-red text-white px-4 py-2 font-display text-sm font-bold shadow-md">
+                            Giai thoại Cờ Lau
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+
+                    <div class="bg-stone-100 p-8 rounded-lg border border-stone-300">
+                    <h3 class="font-display text-2xl text-stone-800 mb-6 text-center">Các mốc lịch sử quan trọng</h3>
+                    <div class="space-y-6 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-stone-300 before:to-transparent">
+                        
+                        <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                            <div class="flex items-center justify-center w-10 h-10 rounded-full border border-white bg-stone-300 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                                <i class="fas fa-star text-sm text-stone-600"></i>
+                            </div>
+                            <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white p-4 rounded border border-stone-200 shadow">
+                                <div class="flex items-center justify-between space-x-2 mb-1">
+                                    <div class="font-bold text-stone-900 font-display">Dẹp Loạn 12 Sứ Quân</div>
+                                    <time class="font-mono text-imperial-red font-bold">965-967</time>
+                                </div>
+                                <div class="text-stone-500 font-body text-sm">Sau khi Ngô Quyền mất, đất nước rơi vào cảnh loạn lạc. Đinh Bộ Lĩnh lần lượt đánh bại các sứ quân, thống nhất đất nước.</div>
+                            </div>
+                        </div>
+
+                        <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                            <div class="flex items-center justify-center w-10 h-10 rounded-full border border-white bg-imperial-gold text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                                <i class="fas fa-crown text-sm"></i>
+                            </div>
+                            <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white p-4 rounded border border-stone-200 shadow">
+                                <div class="flex items-center justify-between space-x-2 mb-1">
+                                    <div class="font-bold text-stone-900 font-display">Lên Ngôi Hoàng Đế</div>
+                                    <time class="font-mono text-imperial-red font-bold">968</time>
+                                </div>
+                                <div class="text-stone-500 font-body text-sm">Ông lên ngôi Hoàng đế, tự xưng là Vạn Thắng Vương, đặt quốc hiệu là Đại Cồ Việt, dời đô về Hoa Lư.</div>
+                            </div>
+                        </div>
+
+                    </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderSearch() {
+            // Re-use logic to filter if needed, here we assume all figures initially
+            // Simple filter logic embedded
+            return `
+                <div class="container mx-auto px-4 py-12 min-h-[60vh] animate-fade-in">
+                    <div class="text-center mb-12">
+                        <div class="inline-block mb-2"><i class="fas fa-crown text-imperial-gold text-2xl"></i></div>
+                        <h2 class="font-display text-4xl font-bold text-imperial-red mb-3 uppercase">Thư Viện Lịch Sử</h2>
+                        <div class="w-24 h-1 bg-imperial-gold mx-auto mb-4"></div>
+                        <p class="font-body text-stone-600 italic">Cổng thông tin phục vụ học tập và nghiên cứu</p>
+                    </div>
+
+                    <div class="max-w-6xl mx-auto p-6 bg-white border border-stone-200 rounded-lg shadow-sm">
+                        <div class="relative mb-8">
+                            <input
+                                type="text"
+                                id="searchInput"
+                                placeholder="Nhập tên nhân vật (VD: Trần Hưng Đạo, Nguyễn Trãi...)"
+                                onkeyup="filterFigures(this.value)"
+                                class="w-full p-4 pl-12 border-2 border-stone-300 rounded-lg focus:outline-none focus:border-imperial-red focus:ring-1 focus:ring-imperial-red font-body transition-all"
+                            />
+                            <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-stone-400 text-xl"></i>
+                        </div>
+
+                        <div id="figuresGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            ${FIGURES.map(fig => `
+                                <div 
+                                    onclick="navigateTo('search', '${fig.id}')"
+                                    class="flex flex-col bg-parchment border border-stone-200 rounded-lg overflow-hidden hover:shadow-xl hover:scale-[1.02] transition-all cursor-pointer group h-full"
+                                >
+                                    <div class="h-48 bg-stone-200 relative overflow-hidden">
+                                        <img 
+                                            src="${fig.image}" 
+                                            alt="${fig.name}" 
+                                            class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 ${fig.id === 'hai-ba-trung' ? 'object-top' : 'object-center'}" 
+                                        />
+                                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-60"></div>
+                                        <div class="absolute bottom-2 left-3 text-white">
+                                            <p class="text-xs font-bold uppercase tracking-wider text-imperial-gold">${fig.title}</p>
+                                        </div>
+                                    </div>
+                                    <div class="p-4 flex flex-col flex-1 justify-between">
+                                        <div>
+                                            <h4 class="font-display text-lg font-bold text-imperial-red group-hover:text-red-700 mb-1">${fig.name}</h4>
+                                            <p class="text-xs text-stone-500 italic mb-2 border-b border-stone-200 pb-2">${fig.period}</p>
+                                            <p class="text-sm text-stone-700 line-clamp-3 mb-3">${fig.description}</p>
+                                        </div>
+                                        <div class="flex items-center text-xs font-bold text-stone-400 group-hover:text-imperial-red mt-auto">
+                                            Xem chi tiết <i class="fas fa-arrow-right ml-2"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        window.filterFigures = (searchTerm) => {
+            const grid = document.getElementById('figuresGrid');
+            const term = searchTerm.toLowerCase();
+            const filtered = FIGURES.filter(fig => 
+                fig.name.toLowerCase().includes(term) || fig.title.toLowerCase().includes(term)
+            );
+            
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-8">
+                        <p class="text-stone-600 mb-4 font-body">Không tìm thấy dữ liệu trong thư viện có sẵn.</p>
+                        <div class="inline-block bg-imperial-gold/20 p-4 rounded-lg border border-imperial-gold">
+                            <p class="text-imperial-red font-bold">
+                            <i class="fas fa-lightbulb mr-2"></i>
+                            Gợi ý: Hãy sử dụng "Cố Vấn Lịch Sử" (Chat AI) ở góc màn hình để hỏi về "${searchTerm}".
+                            </p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                grid.innerHTML = filtered.map(fig => `
+                    <div 
+                        onclick="navigateTo('search', '${fig.id}')"
+                        class="flex flex-col bg-parchment border border-stone-200 rounded-lg overflow-hidden hover:shadow-xl hover:scale-[1.02] transition-all cursor-pointer group h-full"
+                    >
+                        <div class="h-48 bg-stone-200 relative overflow-hidden">
+                            <img 
+                                src="${fig.image}" 
+                                alt="${fig.name}" 
+                                class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 ${fig.id === 'hai-ba-trung' ? 'object-top' : 'object-center'}" 
+                            />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-60"></div>
+                            <div class="absolute bottom-2 left-3 text-white">
+                                <p class="text-xs font-bold uppercase tracking-wider text-imperial-gold">${fig.title}</p>
+                            </div>
+                        </div>
+                        <div class="p-4 flex flex-col flex-1 justify-between">
+                            <div>
+                                <h4 class="font-display text-lg font-bold text-imperial-red group-hover:text-red-700 mb-1">${fig.name}</h4>
+                                <p class="text-xs text-stone-500 italic mb-2 border-b border-stone-200 pb-2">${fig.period}</p>
+                                <p class="text-sm text-stone-700 line-clamp-3 mb-3">${fig.description}</p>
+                            </div>
+                            <div class="flex items-center text-xs font-bold text-stone-400 group-hover:text-imperial-red mt-auto">
+                                Xem chi tiết <i class="fas fa-arrow-right ml-2"></i>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function renderDetail() {
+            const figure = FIGURES.find(f => f.id === selectedFigureId);
+            if (!figure) return renderSearch();
+
+            return `
+                <div class="container mx-auto px-4 py-8 animate-fade-in">
+                <div class="max-w-5xl mx-auto">
+                    <!-- Navigation -->
+                    <button 
+                    onclick="navigateTo('search')" 
+                    class="group mb-8 flex items-center text-stone-600 font-bold uppercase tracking-wider hover:text-imperial-red transition-colors"
+                    >
+                    <div class="w-8 h-8 rounded-full border-2 border-stone-300 group-hover:border-imperial-red flex items-center justify-center mr-3 transition-colors">
+                        <i class="fas fa-arrow-left text-sm"></i>
+                    </div>
+                    Quay lại danh sách
+                    </button>
+                    
+                    <div class="bg-white border-4 border-double border-stone-200 rounded-xl shadow-2xl overflow-hidden">
+                    <!-- Hero Section -->
+                    <div class="relative h-64 md:h-96">
+                        <img src="${figure.image}" alt="${figure.name}" class="w-full h-full object-cover" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-stone-900 via-stone-900/50 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-6 md:p-10 text-white">
+                            <div class="inline-block px-3 py-1 bg-imperial-gold text-stone-900 font-bold text-xs uppercase tracking-widest mb-2 rounded-sm">
+                            ${figure.period}
+                            </div>
+                            <h1 class="text-4xl md:text-6xl font-display font-bold mb-1 shadow-black drop-shadow-lg">${figure.name}</h1>
+                            <p class="text-xl md:text-2xl font-display text-stone-300 italic">${figure.title}</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Content Section -->
+                    <div class="p-6 md:p-12 bg-parchment">
+                        <div class="flex flex-col lg:flex-row gap-10">
+                            <!-- Main Bio -->
+                            <div class="lg:w-2/3">
+                                <div class="mb-8">
+                                <h3 class="flex items-center text-2xl font-display font-bold text-imperial-red mb-6 pb-2 border-b border-stone-300">
+                                    <i class="fas fa-book-open mr-3"></i> Tiểu sử & Sự nghiệp
+                                </h3>
+                                <p class="font-body text-lg text-stone-800 leading-loose text-justify whitespace-pre-line">
+                                    ${figure.description}
+                                </p>
+                                </div>
+
+                                <div class="bg-white p-6 rounded-lg border border-stone-200 shadow-inner">
+                                <h4 class="font-bold text-stone-700 mb-3 flex items-center">
+                                    <i class="fas fa-info-circle text-imperial-gold mr-2"></i>
+                                    Thông tin thêm
+                                </h4>
+                                <p class="text-stone-600 text-sm italic">
+                                    Dữ liệu đang được cập nhật thêm từ các nguồn sử liệu chính thống như Đại Việt Sử Ký Toàn Thư...
+                                </p>
+                                </div>
+                            </div>
+                            
+                            <!-- Sidebar -->
+                            <div class="lg:w-1/3 space-y-6">
+                                <div class="bg-stone-800 text-white p-6 rounded-lg shadow-lg border border-stone-700">
+                                <h3 class="font-display text-xl font-bold text-imperial-gold mb-3">
+                                    <i class="fas fa-dragon mr-2"></i>
+                                    Góc Hỏi Đáp
+                                </h3>
+                                <p class="text-stone-300 text-sm mb-4 leading-relaxed">
+                                    Bạn muốn tìm hiểu sâu hơn về những chiến công hay giai thoại của ${figure.name}?
+                                </p>
+                                <div class="p-3 bg-stone-700 rounded text-xs text-stone-400 italic border-l-2 border-imperial-red cursor-pointer hover:bg-stone-600 transition" onclick="triggerChatQuery('Hãy kể về chiến công của ${figure.name}')">
+                                    "Hãy kể cho ta nghe về chiến công nổi bật nhất của ${figure.name}..."
+                                </div>
+                                <div class="mt-4 text-center text-xs uppercase tracking-widest text-imperial-gold font-bold">
+                                    Sử dụng Chat AI ở góc phải
+                                </div>
+                                </div>
+
+                                <div class="p-4 border-2 border-dashed border-stone-300 rounded-lg text-center">
+                                <img 
+                                    src="https://ui-avatars.com/api/?name=${figure.name}&background=720e1e&color=fff&size=128" 
+                                    alt="Avatar" 
+                                    class="w-20 h-20 rounded-full mx-auto mb-3 shadow-md"
+                                />
+                                <p class="font-display font-bold text-stone-700">${figure.name}</p>
+                                <p class="text-xs text-stone-500">${figure.title}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            `;
+        }
+
+        function renderChat() {
+            // Re-render only messages list if open, or the whole thing
+            const chatHTML = `
+                <!-- Floating Button -->
+                <button
+                    onclick="toggleChat()"
+                    class="fixed bottom-4 right-4 z-50 p-3 rounded-full shadow-lg transition-all duration-300 ${isChatOpen ? 'bg-imperial-red rotate-90' : 'bg-imperial-gold hover:bg-yellow-600'} text-white border-2 border-white"
+                >
+                    ${isChatOpen ? '<i class="fas fa-times text-lg"></i>' : '<i class="fas fa-scroll text-lg"></i>'}
+                </button>
+
+                <!-- Chat Window -->
+                <div class="${isChatOpen ? 'flex' : 'hidden'} fixed bottom-20 right-4 w-80 max-w-[85vw] h-[400px] bg-parchment border-2 border-imperial-gold rounded-lg shadow-2xl z-40 flex-col overflow-hidden font-body animate-fade-in">
+                    <!-- Header -->
+                    <div class="bg-imperial-red text-white p-3 flex items-center justify-between border-b-2 border-imperial-gold">
+                        <div class="flex items-center gap-2">
+                        <i class="fas fa-dragon text-imperial-gold text-sm"></i>
+                        <h3 class="font-display font-bold text-sm">Cố Vấn Lịch Sử</h3>
+                        </div>
+                        <span class="text-[10px] bg-imperial-gold text-imperial-red px-1.5 py-0.5 rounded font-bold">AI</span>
+                    </div>
+
+                    <!-- Messages -->
+                    <div id="chatMessages" class="flex-1 overflow-y-auto p-3 space-y-3 bg-[url('https://www.transparenttextures.com/patterns/paper-fibers.png')] text-sm">
+                        ${chatMessages.map(msg => `
+                            <div class="flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}">
+                                <div class="max-w-[85%] p-2 rounded-lg leading-relaxed shadow-sm ${msg.role === 'user' ? 'bg-imperial-red text-white rounded-br-none' : 'bg-white text-stone-dark border border-stone-200 rounded-bl-none'} ${msg.isError ? 'border-red-500 text-red-600' : ''}">
+                                    ${msg.role === 'model' ? '<div class="mb-1 text-[10px] opacity-70 font-bold text-imperial-gold">Sử gia</div>' : ''}
+                                    ${msg.text}
+                                </div>
+                            </div>
+                        `).join('')}
+                        ${isChatLoading ? `
+                            <div class="flex justify-start">
+                                <div class="bg-white p-2 rounded-lg border border-stone-200 rounded-bl-none flex items-center gap-2">
+                                <i class="fas fa-quill-pen fa-spin text-imperial-red"></i>
+                                <span class="text-xs text-stone-500">Đang tra cứu...</span>
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    <!-- Input -->
+                    <div class="p-2 bg-white border-t border-stone-200">
+                        <div class="flex gap-2">
+                        <input
+                            type="text"
+                            id="chatInput"
+                            placeholder="Hỏi về lịch sử..."
+                            class="flex-1 p-1.5 border border-stone-300 rounded focus:outline-none focus:border-imperial-red text-xs"
+                            onkeydown="if(event.key === 'Enter') sendChatMessage()"
+                        />
+                        <button
+                            onclick="sendChatMessage()"
+                            class="bg-imperial-red text-white px-3 py-1.5 rounded hover:bg-red-900 transition-colors disabled:opacity-50"
+                            ${isChatLoading ? 'disabled' : ''}
+                        >
+                            <i class="fas fa-paper-plane text-xs"></i>
+                        </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            aiChatRoot.innerHTML = chatHTML;
+            
+            if (isChatOpen) {
+                const msgContainer = document.getElementById('chatMessages');
+                if(msgContainer) msgContainer.scrollTop = msgContainer.scrollHeight;
+                
+                // Focus input if just opened
+                setTimeout(() => {
+                   const input = document.getElementById('chatInput');
+                   if(input) input.focus();
+                }, 100);
+            }
+        }
+
+        window.toggleChat = () => {
+            isChatOpen = !isChatOpen;
+            renderChat();
+        };
+
+        window.triggerChatQuery = (query) => {
+            if (!isChatOpen) {
+                isChatOpen = true;
+                renderChat();
+            }
+            // Need a slight timeout to let DOM render
+            setTimeout(() => {
+                const input = document.getElementById('chatInput');
+                if (input) {
+                    input.value = query;
+                    sendChatMessage();
+                }
+            }, 100);
+        }
+
+        window.sendChatMessage = async () => {
+            const inputEl = document.getElementById('chatInput');
+            const userMsg = inputEl.value.trim();
+            if (!userMsg || isChatLoading) return;
+
+            // Update UI
+            chatMessages.push({ role: 'user', text: userMsg });
+            isChatLoading = true;
+            inputEl.value = '';
+            renderChat();
+
+            try {
+                const chat = initChat();
+                if (!chat) {
+                   throw new Error("Missing API Key");
+                }
+                const streamResult = await chat.sendMessageStream({ message: userMsg });
+                
+                // Add placeholder for model response
+                chatMessages.push({ role: 'model', text: '' });
+                let currentResponseIndex = chatMessages.length - 1;
+                let fullText = '';
+
+                for await (const chunk of streamResult) {
+                    const textChunk = chunk.text;
+                    if (textChunk) {
+                        fullText += textChunk;
+                        chatMessages[currentResponseIndex].text = fullText;
+                        renderChat(); // Re-render to show streaming
+                    }
+                }
+            } catch (error) {
+                console.error(error);
+                let errorMessage = 'Thứ lỗi, ta đang suy ngẫm về quá khứ nên chưa thể trả lời ngay. Vui lòng thử lại sau.';
+                if (error.message === "Missing API Key") {
+                    errorMessage = 'Chưa cấu hình API Key. Vui lòng kiểm tra mã nguồn.';
+                }
+                chatMessages.push({ role: 'model', text: errorMessage, isError: true });
+            } finally {
+                isChatLoading = false;
+                renderChat();
+            }
+        };
+
+        function renderApp() {
+            renderNav();
+            if (selectedFigureId) {
+                mainContent.innerHTML = renderDetail();
+                return;
+            }
+
+            switch(currentSection) {
+                case 'home': mainContent.innerHTML = renderHome(); break;
+                case 'intro': mainContent.innerHTML = renderIntro(); break;
+                case 'search': mainContent.innerHTML = renderSearch(); break;
+                default: mainContent.innerHTML = renderHome();
+            }
+        }
+
+        // --- Init ---
+        renderApp();
+        renderChat();
+
+    </script>
+</body>
+</html>
